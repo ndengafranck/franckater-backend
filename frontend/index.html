@@ -64,7 +64,7 @@
         <pre class="code-body"><span class="kw">import</span> requests
 
 API_KEY <span class="op">=</span> <span class="str">"your_api_key_here"</span>
-BASE    <span class="op">=</span> <span class="str">"https://franckate-api.onrender.com/api"</span>
+BASE    <span class="op">=</span> <span class="str">"https://franckate-backend.onrender.com/api"</span>
 
 <span class="co"># Encrypt</span>
 res <span class="op">=</span> requests.post(
@@ -130,7 +130,7 @@ data <span class="op">=</span> res.json()
       <div class="base-url-bar">
         <span class="base-label">Base URL</span>
         <span class="base-url mono" id="base-url-display">https://franckater-backend.onrender.com</span>
-        <button class="copy-btn" onclick="copyText('https://franckate-api.onrender.com', this)">Copy</button>
+        <button class="copy-btn" onclick="copyText('https://franckater-backend.onrender.com', this)">Copy</button>
       </div>
 
       <!-- Endpoints -->
@@ -189,7 +189,7 @@ data = response.json()
           </div>
           <div class="tab-panel" id="enc-js">
             <pre class="code-block"><span class="kw">const</span> response = <span class="kw">await</span> fetch(
-  <span class="str">"https://franckater-api.onrender.com/api/encrypt"</span>,
+  <span class="str">"https://franckater-backend.onrender.com/api/encrypt"</span>,
   {
     method: <span class="str">"POST"</span>,
     headers: {
