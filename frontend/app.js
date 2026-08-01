@@ -278,6 +278,56 @@ function goToPlayground() {
   document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
 }
 
+// ── Dashboard ─────────────────────────────────────────────
+async function loadDashboard() {
+  const key = savedKey || savedApiKey || document.getElementById("pg-api-key").value.trim();
+  if (!key) {
+    alert("No API key found — register or paste one in the playground first.");
+    return;
+  }
+
+  const dash = document.getElementById("dashboard");
+  dash.style.display = "block";
+  dash.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("dash-sub").textContent = "Loading…";
+
+  try {
+    const res = await fetch(`${API_BASE}/usage`, {
+      headers: { "X-API-Key": key },
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      document.getElementById("dash-sub").textContent = data.error || "Couldn't load usage.";
+      return;
+    }
+
+    document.getElementById("dash-sub").textContent = "Live stats for your API key.";
+    document.getElementById("dash-total").textContent = data.total_requests ?? 0;
+
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("dash-today").textContent = (data.by_day && data.by_day[today]) || 0;
+
+    const byEndpoint = data.by_endpoint || {};
+    const top = Object.entries(byEndpoint).sort((a, b) => b[1] - a[1])[0];
+    document.getElementById("dash-top-endpoint").textContent = top ? top[0] : "—";
+
+    const body = document.getElementById("dash-recent-body");
+    if (!data.recent || data.recent.length === 0) {
+      body.innerHTML = `<tr><td colspan="3">No activity yet — try the playground.</td></tr>`;
+    } else {
+      body.innerHTML = data.recent.map(r => `
+        <tr>
+          <td class="mono">${escHtml(r.endpoint || "—")}</td>
+          <td>${r.timestamp ? new Date(r.timestamp).toLocaleString() : "—"}</td>
+          <td>${r.success ? "✓ ok" : "✗ failed"}</td>
+        </tr>
+      `).join("");
+    }
+  } catch (e) {
+    document.getElementById("dash-sub").textContent = "Network error: " + e.message;
+  }
+}
+
 // ── Utilities ─────────────────────────────────────────────
 function copyText(text, btn) {
   navigator.clipboard.writeText(text).then(() => {
@@ -300,7 +350,7 @@ const demos = [
   ["Hello", "U7.L4.L11.L11.L14."],
   ["Crypto", "U2.L17.L24.L15.L19.L14."],
   ["Secret!", "U18.L4.L2.L17.L4.L19.F0."],
-  ["API 2024", "U0.U15.U8.F27.D1.D9.D1.D3."],
+  ["API 2024", "U0.U15.U8.F26.D1.D9.D1.D3."],
 ];
 let demoIdx = 0;
 function animateHeroCipher() {

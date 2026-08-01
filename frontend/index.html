@@ -18,6 +18,7 @@
         <a href="#playground">Playground</a>
         <a href="#register">Get API Key</a>
         <a href="#learn">Learn</a>
+        <a href="#dashboard" onclick="loadDashboard(); return true;">Dashboard</a>
       </div>
       <button class="nav-key-btn" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">
         Get Free Key →
@@ -75,7 +76,7 @@ res <span class="op">=</span> requests.post(
 
 data <span class="op">=</span> res.json()
 <span class="kw">print</span>(data[<span class="str">"encrypted"</span>])
-<span class="co"># → U7.L4.L11.L11.L14.F27.U22.L14.L17.L11.L3.</span></pre>
+<span class="co"># → U7.L4.L11.L11.L14.F26.U22.L14.L17.L11.L3.</span></pre>
       </div>
     </div>
   </section>
@@ -104,16 +105,16 @@ data <span class="op">=</span> res.json()
         <div class="cat-card cat-f">
           <div class="cat-code">F</div>
           <div class="cat-name">Symbols &amp; Space</div>
-          <div class="cat-example">! → F0. · space → F27. · ? → F22.</div>
+          <div class="cat-example">! → F0. · space → F26. · ? → F20.</div>
         </div>
       </div>
       <div class="decode-demo">
         <div class="decode-title">Decode this by hand</div>
-        <div class="decode-cipher mono">U7.L4.L11.L11.L14.F27.F22.</div>
+        <div class="decode-cipher mono">U7.L4.L11.L11.L14.F26.F20.</div>
         <details class="decode-reveal">
           <summary>Show answer</summary>
           <div class="decode-answer">
-            U7 = H · L4 = e · L11 = l · L11 = l · L14 = o · F27 = (space) · F22 = ?<br>
+            U7 = H · L4 = e · L11 = l · L11 = l · L14 = o · F26 = (space) · F20 = ?<br>
             <strong>→ "Hello ?"</strong>
           </div>
         </details>
@@ -162,7 +163,7 @@ data <span class="op">=</span> res.json()
           <div class="tab-panel" id="enc-res">
             <pre class="code-block">{
   <span class="key">"original"</span>:  <span class="str">"Hello World"</span>,
-  <span class="key">"encrypted"</span>: <span class="str">"U7.L4.L11.L11.L14.F27.U22.L14.L17.L11.L3."</span>,
+  <span class="key">"encrypted"</span>: <span class="str">"U7.L4.L11.L11.L14.F26.U22.L14.L17.L11.L3."</span>,
   <span class="key">"length"</span>: {
     <span class="key">"input"</span>:  <span class="num">11</span>,
     <span class="key">"output"</span>: <span class="num">42</span>
@@ -428,7 +429,37 @@ console.log(data.encrypted);</pre>
         <div class="key-display-warning">⚠️ Copy this now — it won't be shown again</div>
         <button class="btn-primary" onclick="copyKey()">Copy key</button>
         <button class="btn-ghost" onclick="goToPlayground()">Go to playground →</button>
+        <button class="btn-ghost" onclick="loadDashboard()">View usage dashboard →</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="section" id="dashboard" style="display:none">
+    <div class="section-inner">
+      <h2 class="section-title">Your usage</h2>
+      <p class="section-sub" id="dash-sub">Live stats for your API key.</p>
+      <div class="limits-grid" id="dash-stats">
+        <div class="limit-card">
+          <div class="limit-num" id="dash-total">–</div>
+          <div class="limit-label">total requests</div>
+        </div>
+        <div class="limit-card">
+          <div class="limit-num" id="dash-today">–</div>
+          <div class="limit-label">requests today</div>
+        </div>
+        <div class="limit-card">
+          <div class="limit-num" id="dash-top-endpoint">–</div>
+          <div class="limit-label">most-used endpoint</div>
+        </div>
+      </div>
+      <h3 class="subsection-title">Recent calls</h3>
+      <table class="error-table" id="dash-recent-table">
+        <thead><tr><th>Endpoint</th><th>Time</th><th>Status</th></tr></thead>
+        <tbody id="dash-recent-body">
+          <tr><td colspan="3">No activity yet — try the playground.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
